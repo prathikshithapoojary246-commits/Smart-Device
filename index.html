@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Device Reminder System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><span>Smart<span class="muted">Guard</span></span></div>
+      <div class="profile"><div class="avatar">P</div><div><b>My devices</b><small>Personal dashboard</small></div></div>
+      <nav>
+        <a class="active" href="#dashboard">▦ <span>Dashboard</span></a>
+        <a href="#map-panel">◎ <span>Live location</span></a>
+        <a href="#alerts">◉ <span>Alerts</span></a>
+        <a href="#settings">⚙ <span>Settings</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Demo mode active</div>
+    </aside>
+
+    <main class="main" id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">DEVICE PROTECTION</p>
+          <h1>Smart Device Reminder</h1>
+          <p class="subtitle">Keep your phone close. Know where it was last seen.</p>
+        </div>
+        <div class="top-actions"><span class="online"><i></i> System online</span><div class="avatar small">P</div></div>
+      </header>
+
+      <section class="summary-grid">
+        <article class="metric"><div class="metric-label">PHONE STATUS <span>▣</span></div><strong id="phone-status">Connected</strong><small id="connection-note">Bluetooth demo connection</small></article>
+        <article class="metric"><div class="metric-label">PHONE BATTERY <span>▰</span></div><strong>78%</strong><div class="battery"><i></i></div></article>
+        <article class="metric"><div class="metric-label">LAST SYNC <span>◷</span></div><strong id="last-sync">03:35 PM</strong><small>Location permission dependent</small></article>
+        <article class="metric"><div class="metric-label">ALERT MODE <span>♢</span></div><strong id="alert-mode">Normal</strong><small>Customizable reminders</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel map-panel" id="map-panel">
+          <div class="panel-heading"><div><p class="eyebrow">LOCATION OVERVIEW</p><h2>Phone location</h2></div><span class="demo-chip"><i></i> DEMO MAP</span></div>
+          <div class="map-wrap">
+            <div class="map-label district">CENTRAL DISTRICT</div>
+            <div class="map-label park">PARK VIEW</div>
+            <div class="map-label market">MARKET STREET</div>
+            <div class="map-label lake">LAKE ROAD</div>
+            <svg class="map-art" viewBox="0 0 800 430" preserveAspectRatio="xMidYMid slice" aria-label="Illustrative map">
+              <path class="water" d="M0 20 C120 55 100 100 210 90 S370 20 500 60 S680 100 800 40 L800 0 L0 0Z"/>
+              <path class="road major" d="M-20 330 C120 270 180 180 300 180 S470 280 820 40"/>
+              <path class="road major" d="M-20 180 C160 120 270 220 400 280 S610 350 820 390"/>
+              <path class="road" d="M120 -20 L240 460 M530 -20 L430 460 M-20 250 L820 180"/>
+              <path class="route-line" d="M405 215 C460 180 510 190 560 170"/>
+              <circle class="pin pulse" cx="405" cy="215" r="10"/><circle class="last-pin" cx="560" cy="170" r="7"/>
+            </svg>
+            <div class="map-controls"><button aria-label="Locate demo point" id="locate-btn">◎</button><button id="zoom-in">+</button><button id="zoom-out">−</button></div>
+            <div class="map-chip"><i></i><span id="map-location">Demo location<br><small>Location not requested</small></span></div>
+            <div class="map-attribution">Illustrative map · Not a live Google Map</div>
+          </div>
+          <div class="map-footer"><div><small>LAST KNOWN LOCATION</small><b id="last-location">No location saved yet</b></div><button class="outline-btn" id="save-location">Save current location</button></div>
+        </article>
+
+        <article class="panel controls-panel">
+          <div class="panel-heading"><div><p class="eyebrow">QUICK CONTROLS</p><h2>Device protection</h2></div></div>
+          <div class="device-card"><div class="phone-icon">▯</div><div class="device-info"><b>My smartphone</b><small>Paired device · Demo</small></div><span class="connected">Connected</span></div>
+          <div class="control-row"><div><b>Separation alert</b><small>Alert when connection is lost</small></div><label class="switch"><input id="separation-toggle" type="checkbox" checked><span></span></label></div>
+          <div class="control-row"><div><b>Intentional-leave mode</b><small>Temporarily pause alerts</small></div><label class="switch"><input id="leave-toggle" type="checkbox"><span></span></label></div>
+          <div class="control-row"><div><b>Stolen / lost mode</b><small>Highlight last saved location</small></div><label class="switch"><input id="lost-toggle" type="checkbox"><span></span></label></div>
+          <button class="primary-btn full" id="simulate-btn">Simulate phone moving away</button>
+          <button class="secondary-btn full" id="ring-btn">♩ Ring my phone (demo)</button>
+          <button class="stop-btn full" id="stop-sound" hidden>■ Stop alert sound</button>
+          <p class="hint" id="sound-status">Sound is ready. Click “Ring my phone” to play a browser alert tone.</p>
+          <p class="hint">These controls simulate phone/watch behaviour for your project presentation.</p>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel" id="alerts">
+          <div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Alert history</h2></div><button class="text-btn" id="clear-alerts">Clear</button></div>
+          <div id="history" class="history-empty">No alerts yet. Try the simulation controls.</div>
+        </article>
+        <article class="panel" id="settings">
+          <div class="panel-heading"><div><p class="eyebrow">PREFERENCES</p><h2>Alert settings</h2></div></div>
+          <div class="setting"><div><b>Alert sensitivity</b><small>Distance before alert</small></div><input id="sensitivity" type="range" min="10" max="100" value="50"><span id="distance">50 m</span></div>
+          <div class="control-row"><div><b>Battery warning</b><small>Warn below 20%</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+          <div class="control-row"><div><b>Vibration alerts</b><small>Visual demo only</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+        </article>
+      </section>
+      <footer>SmartGuard · Student project prototype · Demo data only</footer>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
